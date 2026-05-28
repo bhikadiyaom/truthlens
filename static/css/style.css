@@ -1,0 +1,28 @@
+/* static/css/style.css */
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap');
+
+body {
+    font-family: 'Roboto Mono', monospace;
+    background-color: #FFFFFF; /* White background */
+}
+
+/* Color Scheme */
+.navbar {
+    background-color: #0A2463 !important; /* Professional Blue */
+}
+
+.btn-primary {
+    background-color: #0A2463;
+    border-color: #0A2463;
+}
+
+/* Subtle Red for alerts/warnings */
+.prediction-fake {
+    color: #D83121; /* Subtle Red */
+    font-weight: bold;
+}
+
+.prediction-real {
+    color: #28a745; /* Green for real */
+    font-weight: bold;
+}

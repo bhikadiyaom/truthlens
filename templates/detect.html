@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}AI Detector | Truth Lens AI{% endblock %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h2>AI News Detector</h2>
+    <p class="lead text-muted">Enter news text below to check for potential misinformation.</p>
+</div>
+
+{% if user.is_authenticated %}
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <form method="POST">
+                        {% csrf_token %}
+                        
+                        {{ form.as_p }}
+                        
+                        <button type="submit" class="btn btn-primary w-100 py-2">Analyze Text</button>
+                    </form>
+                </div>
+            </div>
+
+            {% if prediction %}
+            <div class="card shadow-sm">
+                <div class="card-header fw-bold">Analysis Result</div>
+                <div class="card-body text-center">
+                    <h3 class="mb-3">Prediction: 
+                        {% if prediction.result == 'FAKE' %}
+                            <span class="badge bg-danger">FAKE</span>
+                        {% else %}
+                            <span class="badge bg-success">REAL</span>
+                        {% endif %}
+                    </h3>
+                    <p><strong>Confidence Score:</strong> {{ prediction.confidence_score|floatformat:2 }}</p>
+                    <p class="text-muted small">Analyzed with model v{{ prediction.model_version.version_number }}</p>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+{% else %}
+    <div class="card text-center border-primary">
+        <div class="card-header fw-bold">
+            Login Required
+        </div>
+        <div class="card-body">
+            <h5 class="card-title">Unlock Full Features</h5>
+            <p class="card-text">Please log in or create an account to use the AI detector, view your history, and access your personal insights dashboard.</p>
+            <a href="{% url 'login' %}" class="btn btn-primary">Login</a>
+            <a href="{% url 'register' %}" class="btn btn-secondary">Register</a>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

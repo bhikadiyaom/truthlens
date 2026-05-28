@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Welcome to Truth Lens AI</h1>
+        <p class="col-md-10 fs-5">Your intelligent partner in detecting misinformation.</p>
+        <a class="btn btn-primary btn-lg" href="{% url 'login' %}" role="button">Get Started</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col">
+        <h2>About The Project</h2>
+        <p>Truth Lens is an intelligent fake news detection platform built entirely with Django, combining AI/ML model integration, user authentication, and database-powered history tracking. The system allows registered users to input any news text and receive real-time predictions—either Fake or Real—along with a confidence score, backed by a versioned machine learning model. Users can add comments to each detection, bookmark important entries, and explore automatically assigned news categories like politics or health. A dedicated Prediction History page logs all past detections, and a personalized Insights Dashboard visualizes fake vs real ratios, average confidence scores, and category trends. The app supports dynamic re-analysis of old entries, helping users track how predictions may evolve with model updates. For unauthenticated visitors, a clean and informative info card is shown on the detect page, explaining the tool’s benefits and encouraging login. The project uses Django’s full-stack capabilities—including ORM, templates, and auth system—making it a scalable, secure, and user-focused AI application.</p>
+    </div>
+</div>
+{% endblock %}

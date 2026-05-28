@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | Truth Lens AI{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Your Insights Dashboard 📊</h2>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card text-center h-100 shadow-sm">
+            <div class="card-body d-flex flex-column justify-content-center">
+                <h5 class="card-title text-muted">Total Predictions</h5>
+                <p class="display-4 fw-bold">{{ total_predictions }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card text-center h-100 shadow-sm">
+            <div class="card-body d-flex flex-column justify-content-center">
+                <h5 class="card-title text-muted">Avg. Confidence</h5>
+                <p class="display-4 fw-bold">{{ avg_confidence|floatformat:2 }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card text-center h-100 shadow-sm">
+            <div class="card-body d-flex flex-column justify-content-center">
+                <h5 class="card-title text-muted">Detections</h5>
+                <p class="display-6"><span class="text-danger">{{ fake_count }} Fake</span> / <span class="text-success">{{ real_count }} Real</span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-center">Fake vs. Real Ratio</h5>
+                {% if total_predictions > 0 %}
+                
+                <canvas id="ratioChart" data-fake="{{ fake_count }}" data-real="{{ real_count }}"></canvas>
+
+                {% else %}
+                <p class="text-center text-muted p-5">No data to display. Make a prediction to see your stats.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const chartCanvas = document.getElementById('ratioChart');
+    
+    // This script will only run if the canvas element actually exists on the page
+    if (chartCanvas) {
+        // ✅ **THIS IS THE FIX:** Read the data from the canvas's data-* attributes
+        const fakeCount = parseInt(chartCanvas.dataset.fake);
+        const realCount = parseInt(chartCanvas.dataset.real);
+
+        new Chart(chartCanvas, {
+            type: 'doughnut',
+            data: {
+                labels: ['Fake', 'Real'],
+                datasets: [{
+                    label: '# of Detections',
+                    data: [fakeCount, realCount], // Use the clean JavaScript variables
+                    backgroundColor: [
+                        'rgba(216, 49, 33, 0.7)',
+                        'rgba(40, 167, 69, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgba(216, 49, 33, 1)',
+                        'rgba(40, 167, 69, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    }
+                }
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

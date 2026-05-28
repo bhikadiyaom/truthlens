@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Prediction History | Truth Lens AI{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Prediction History</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">Date</th>
+                        <th scope="col">Result</th>
+                        <th scope="col">Confidence</th>
+                        <th scope="col">Text Snippet</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in predictions %}
+                    <tr>
+                        <td>{{ p.timestamp|date:"Y-m-d H:i" }}</td>
+                        <td>
+                            {% if p.result == 'FAKE' %}
+                                <span class="badge bg-danger">FAKE</span>
+                            {% else %}
+                                <span class="badge bg-success">REAL</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ p.confidence_score|floatformat:2 }}</td>
+                        <td>{{ p.input_text|truncatewords:12 }}</td>
+                        <td>
+                            {% if p.is_flagged %}
+                                <span class="badge bg-warning text-dark">Flagged</span>
+                            {% else %}
+                                <span class="badge bg-light text-dark">OK</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center py-4">You have no prediction history yet. Go to the 'Detect' page to analyze an article.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
